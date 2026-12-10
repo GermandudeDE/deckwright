@@ -1,0 +1,93 @@
+{
+  "theme": "nightwatch",
+  "title": "Styles and native motion",
+  "author": "Deckwright example",
+  "footer": "style + motion contract",
+  "style": "evil",
+  "style_options": {
+    "title_max_pt": 46,
+    "footer_mode": "technical"
+  },
+  "transition": {
+    "type": "push",
+    "direction": "left",
+    "duration_ms": 650,
+    "advance_on_click": true
+  },
+  "animation": {
+    "effect": "fade",
+    "target": "content",
+    "duration_ms": 450,
+    "sequence": "sequential",
+    "stagger_ms": 90
+  },
+  "slides": [
+    {
+      "type": "title",
+      "kicker": "DECKWRIGHT",
+      "title": "One deck, many hierarchies",
+      "subtitle": "Themes own color. Styles own composition. Motion stays native.",
+      "animation": {"effect": "fade", "target": "title", "duration_ms": 600}
+    },
+    {
+      "type": "cards",
+      "title": "Six requested presets",
+      "style": "cypherphunk",
+      "cards": [
+        {"title": "Cipherphunk", "items": ["Mono type", "Offset rules"]},
+        {"title": "Corporate", "items": ["Compact hierarchy", "Dense tables"]},
+        {"title": "Evil", "items": ["Severe uppercase", "Heavy rules"]}
+      ],
+      "transition": "wipe"
+    },
+    {
+      "type": "comparison",
+      "title": "Good, mega and boring",
+      "style": "good",
+      "left": {"title": "Good", "items": ["Open covers", "Soft cards"]},
+      "right": {"title": "Mega / boring", "items": ["Poster scale / plain admin", "No footer / page count"]},
+      "animation": {"effect": "fly", "target": "title", "direction": "up"}
+    },
+    {
+      "type": "chart",
+      "title": "Native chart, native motion",
+      "style": "corporate",
+      "chart_type": "column",
+      "categories": ["Classic", "Cypherphunk", "Corporate", "Evil", "Good", "Mega", "Boring"],
+      "series": [{"name": "Preset family", "values": [1, 1, 1, 1, 1, 1, 1]}],
+      "takeaways": ["Every bar remains editable in PowerPoint"],
+      "animation": {"effect": "wipe", "target": "content", "direction": "left"}
+    },
+    {
+      "type": "bullets",
+      "title": "Fine tune one slide",
+      "style": "mega",
+      "style_options": {
+        "title_max_pt": 62,
+        "title_box_h": 1.7,
+        "footer_mode": "none",
+        "panel_radius": 0
+      },
+      "bullets": ["Title geometry", "Card headers", "Footer mode", "Table treatment"],
+      "transition": "split",
+      "animation": {"effect": "zoom", "target": "title", "duration_ms": 550}
+    },
+    {
+      "type": "quote",
+      "title": "Quiet slide",
+      "text": "Restraint is a style decision too.",
+      "attribution": "Deckwright",
+      "style": "boring",
+      "transition": "none",
+      "animation": "none"
+    },
+    {
+      "type": "end",
+      "title": "Keep the deck editable",
+      "text": "Build, audit, present",
+      "detail": "python -m deckwright audit output.pptx",
+      "style": "cinematic",
+      "animation": {"effect": "fade", "target": "title", "duration_ms": 700}
+    }
+  ]
+}

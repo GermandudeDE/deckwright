@@ -1,0 +1,227 @@
+{
+  "theme": "blueprint",
+  "title": "Deckwright: agent-built PowerPoint decks",
+  "author": "Deckwright demo",
+  "footer": "deckwright demo — numbers illustrative",
+  "slides": [
+    {
+      "type": "title",
+      "kicker": "OPEN SOURCE · v0.1",
+      "title": "Decks an agent can actually build",
+      "subtitle": "One JSON spec in, one editable PowerPoint out — native charts, real photos, no pixel-poking.",
+      "image": {"query": "conference presentation audience", "source": "wikimedia", "fallback": "placeholder"},
+      "note": "The demo deck doubles as the tool's test: every archetype and five chart types."
+    },
+    {
+      "type": "kpi",
+      "title": "What ships in 0.1",
+      "kpis": [
+        {"value": "14", "label": "slide archetypes", "delta": "+JSON contract"},
+        {"value": "22", "label": "chart types, 17 native-editable"},
+        {"value": "3", "label": "image sources (Commons, Pexels, local)"},
+        {"value": "15", "label": "themes with reasons"}
+      ],
+      "note": "Native means right-click-editable inside PowerPoint, not a pasted picture."
+    },
+    {
+      "type": "bullets",
+      "title": "What the agent actually writes",
+      "bullets": [
+        "A list of slide objects: type plus content, nothing else",
+        "Numbers as JSON arrays; the layout engine owns every inch",
+        ["title, categories, series, takeaways — that is a whole chart slide", 1],
+        "Images by query or folder; cropping, sizing and credits are automatic",
+        "Bad specs fail loudly: the error names the slide, the key, and the valid options"
+      ],
+      "note": "Model-friendly errors are the design center: a wrong key costs one round trip, not a debug session."
+    },
+    {
+      "type": "chart",
+      "title": "Charts stay editable after the agent is gone",
+      "chart_type": "column",
+      "categories": ["Hand-built", "Template deck", "Agent + Deckwright"],
+      "series": [{"name": "Minutes to first draft", "values": [240, 90, 12]}],
+      "takeaways": [
+        "Native chart XML, so a human can retitle or renumber in PowerPoint",
+        "Theme colors and fonts applied, including on dark grounds",
+        "Data labels formatted with a value suffix"
+      ],
+      "value_suffix": " min",
+      "note": "Illustrative numbers, not a benchmark."
+    },
+    {
+      "type": "chart",
+      "title": "Two series, auto legend",
+      "chart_type": "line",
+      "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      "series": [
+        {"name": "Specs per week", "values": [3, 5, 9, 14, 22, 31]},
+        {"name": "Slides per spec", "values": [6, 8, 10, 12, 15, 16]}
+      ],
+      "note": "Line charts get markers, 2.5pt themed strokes, and soft gridlines."
+    },
+    {
+      "type": "chart",
+      "title": "Rendered where PowerPoint has no widget",
+      "chart_type": "heatmap",
+      "series": [{
+        "matrix": [
+          [1, 3, 2],
+          [4, 9, 6],
+          [7, 12, 8],
+          [2, 5, 3]
+        ],
+        "row_labels": ["Intro", "Body", "Data", "Close"],
+        "col_labels": ["Report", "Pitch", "Class"]
+      }],
+      "takeaways": [
+        "Heatmap and waterfall are native now — editable, themed to match",
+        "Every other type is a native, editable PPTX chart part"
+      ]
+    },
+    {
+      "type": "chart",
+      "title": "Waterfall: how a deck grew",
+      "chart_type": "waterfall",
+      "categories": ["Draft", "Review adds", "Data section", "Cuts", "Final"],
+      "series": [{"name": "Slides", "values": [6, 3, 4, -2, 1]}],
+      "note": "Positive steps in the theme accent, negative in warn; values labeled per bar."
+    },
+    {
+      "type": "section",
+      "title": "More charts",
+      "subtitle": "Stacked, bubble, funnel, treemap, gantt — all from one 'chart' archetype"
+    },
+    {
+      "type": "chart",
+      "title": "Stacked and native, still editable",
+      "chart_type": "stacked_column",
+      "categories": ["Q1", "Q2", "Q3", "Q4"],
+      "series": [
+        {"name": "Decks by hand", "values": [40, 35, 30, 22]},
+        {"name": "Template decks", "values": [30, 34, 36, 35]},
+        {"name": "Agent-built", "values": [8, 18, 33, 52]}
+      ],
+      "note": "Stacked column/bar and stacked area share the same spec shape as their plain versions."
+    },
+    {
+      "type": "chart",
+      "title": "Bubble: three variables at once",
+      "chart_type": "bubble",
+      "series": [
+        {"name": "Pilot teams", "points": [[1.2, 3.1, 8], [2.1, 4.4, 14], [3.5, 2.9, 6], [4.8, 6.2, 22], [6.0, 5.1, 11]]}
+      ],
+      "note": "Bubble points are [x, y, size]; same list shape as scatter."
+    },
+    {
+      "type": "chart",
+      "title": "Funnel: where the deck readers go",
+      "chart_type": "funnel",
+      "categories": ["Sent", "Opened", "Presented", "Decided"],
+      "series": [{"name": "readers", "values": [500, 310, 180, 96]}],
+      "takeaways": ["Half the decision happens before the meeting"]
+    },
+    {
+      "type": "chart",
+      "title": "Treemap: headcount by area",
+      "chart_type": "treemap",
+      "categories": ["R&D", "Support", "Ops", "Sales", "Marketing"],
+      "series": [{"name": "people", "values": [30, 18, 15, 12, 7]}],
+      "note": "Squarified layout computed in-repo, no extra dependency; labels only where they fit."
+    },
+    {
+      "type": "chart",
+      "title": "Gantt: a rollout in four bars",
+      "chart_type": "gantt",
+      "categories": ["days"],
+      "series": [
+        {"name": "Design", "start": 0, "end": 10},
+        {"name": "Build", "start": 8, "end": 25},
+        {"name": "Pilot", "start": 22, "end": 30},
+        {"name": "GA", "start": 30, "end": 34}
+      ]
+    },
+    {
+      "type": "split",
+      "title": "Pictures arrive by query",
+      "body": [
+        "\"query\": \"wind turbines\" is the whole image request",
+        ["Wikimedia Commons first: free, licensed, credited", 1],
+        ["Pexels with an API key; your own folder by keyword", 1],
+        "Cover-cropped to the slot: no stretching, no letterboxing",
+        "Artist and license land in small print on the slide"
+      ],
+      "image": {"query": "wind turbines field", "source": "wikimedia", "fallback": "placeholder"},
+      "note": "The credit line under the photo is automatic; download and crop are cached."
+    },
+    {
+      "type": "gallery",
+      "title": "Or a grid of them",
+      "images": [
+        {"query": "solar panels", "source": "wikimedia", "fallback": "placeholder", "caption": "Photovoltaics"},
+        {"query": "wind turbines", "source": "wikimedia", "pick": 1, "fallback": "placeholder", "caption": "Onshore wind"},
+        {"query": "hydroelectric dam", "source": "wikimedia", "fallback": "placeholder", "caption": "Hydro"}
+      ],
+      "note": "1-4 images per gallery; 4 makes a 2x2 grid."
+    },
+    {
+      "type": "comparison",
+      "title": "Spec-driven vs. pixel-poking",
+      "left": {
+        "title": "Agent writes a spec",
+        "items": [
+          "One JSON document, reviewable as text",
+          "Same deck rebuilds identically",
+          "Errors name the slide and the fix",
+          "Charts stay editable downstream"
+        ]
+      },
+      "right": {
+        "title": "Agent drags shapes",
+        "items": [
+          "Hundreds of coordinate decisions",
+          "Font sizes guessed, overflow by luck",
+          "No contract to validate against",
+          "Every retry re-derives the geometry"
+        ]
+      }
+    },
+    {
+      "type": "timeline",
+      "title": "Rollout plan",
+      "milestones": [
+        {"date": "v0.1", "label": "Core archetypes, native charts, image pipeline"},
+        {"date": "now", "label": "15 themes, 21 styles, fine tuning, native motion"},
+        {"date": "next", "label": "Custom themes from a JSON token file"},
+        {"date": "v1.0", "label": "Story grammar: arc detection over slide specs"}
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cheat sheet",
+      "headers": ["Type", "Required", "Notes"],
+      "rows": [
+        ["title", "title", "optional right-side photo"],
+        ["chart", "title, chart_type, series", "22 types, takeaways column"],
+        ["split / gallery", "title, body/images", "cover-cropped, credited"],
+        ["kpi", "title, kpis", "1-4 cards, optional deltas"],
+        ["quote / end", "text", "the breathing slides"]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The agent's job is the argument. The inch-grid belongs to the tool.",
+      "attribution": "the design premise"
+    },
+    {
+      "type": "image_full",
+      "caption": "The deck is the artifact: open it in PowerPoint and edit anything.",
+      "image": {"query": "presentation stage conference", "source": "wikimedia", "fallback": "placeholder"}
+    },
+    {
+      "type": "end",
+      "text": "Build one",
+      "detail": "python -m deckwright demo --theme signal"
+    }
+  ]
+}
