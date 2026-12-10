@@ -221,3 +221,11 @@ python tools/benchmark.py --runs 5 --profile
 Image search metadata (validated, 24-hour TTL, bounded to 512 JSON files), downloaded bytes, EXIF-safe crops and treatment derivatives are cached under `~/.deckwright/`; cache failure is non-fatal. Offline map PNGs use a separate atomic cache bounded to 256 files, with temporary and final in-memory fallbacks if disk storage is unavailable. Rounded, feathered, duotone and gradient-map finishes apply only to pictures, never charts. Audits precompute shape geometry/fill/alpha records once per slide, composite translucent paint, and cache repeated contrast calculations. Repeated shape-chart cells clone styled editable prototypes. Benchmarks write PPTX output only to the session scratch directory; distinguish cold network/cache behavior from warm layout time. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 Fonts are common Microsoft-bundled families and may substitute on other systems. The layout engine is 16:9-only. SmartArt, embedded video, exit/emphasis animation, custom motion paths and interaction triggers are not generated. Country-map frames are raster derivatives; their labels and Morph/fade motion remain native. Image providers can rate-limit requests; use `\"fallback\": \"placeholder\"` when a failed fetch should not stop a build.
+
+## Screenshots
+
+Output of the builder, rendered straight from a generated deck — PowerPoint is not involved in producing these.
+
+![Generated slide 1](docs/screenshots/slide01.jpg)
+![Generated slide 8](docs/screenshots/slide08.jpg)
+![Generated slide 10](docs/screenshots/slide10.jpg)
