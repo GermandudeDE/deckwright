@@ -4,11 +4,11 @@ A JSON spec goes in, an editable 16:9 `.pptx` comes out — geometry, typography
 
 ## Screenshots
 
-Output of the builder, rendered straight from a generated deck — PowerPoint is not involved in producing these.
+Rendered from [`concept_showcase.pptx`](docs/concept_showcase.pptx), a 41-slide gallery of the concept vocabulary. PowerPoint opened the file only to export the images.
 
-![Generated slide 1](docs/screenshots/slide01.jpg)
-![Generated slide 8](docs/screenshots/slide08.jpg)
-![Generated slide 10](docs/screenshots/slide10.jpg)
+![Cover](docs/screenshots/concept-01.jpg)
+![Order is a flex — editorial_redline](docs/screenshots/concept-06.jpg)
+![After dark — synthwave_environment](docs/screenshots/concept-09.jpg)
 
 ## Install and build
 
@@ -229,3 +229,12 @@ python tools/benchmark.py --runs 5 --profile
 Image search metadata (validated, 24-hour TTL, bounded to 512 JSON files), downloaded bytes, EXIF-safe crops and treatment derivatives are cached under `~/.deckwright/`; cache failure is non-fatal. Offline map PNGs use a separate atomic cache bounded to 256 files, with temporary and final in-memory fallbacks if disk storage is unavailable. Rounded, feathered, duotone and gradient-map finishes apply only to pictures, never charts. Audits precompute shape geometry/fill/alpha records once per slide, composite translucent paint, and cache repeated contrast calculations. Repeated shape-chart cells clone styled editable prototypes. Benchmarks write PPTX output only to the session scratch directory; distinguish cold network/cache behavior from warm layout time. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 Fonts are common Microsoft-bundled families and may substitute on other systems. The layout engine is 16:9-only. SmartArt, embedded video, exit/emphasis animation, custom motion paths and interaction triggers are not generated. Country-map frames are raster derivatives; their labels and Morph/fade motion remain native. Image providers can rate-limit requests; use `\"fallback\": \"placeholder\"` when a failed fetch should not stop a build.
+
+## More examples
+
+Click a thumbnail for the full-size render. First row: more concepts from the showcase. Second row: slides from an actual project deck built with it.
+
+| | | | |
+|---|---|---|---|
+| [![slide 17](docs/screenshots/thumb-17.jpg)](docs/screenshots/concept-17.jpg) | [![slide 22](docs/screenshots/thumb-22.jpg)](docs/screenshots/concept-22.jpg) | [![slide 27](docs/screenshots/thumb-27.jpg)](docs/screenshots/concept-27.jpg) | [![slide 32](docs/screenshots/thumb-32.jpg)](docs/screenshots/concept-32.jpg) |
+| [![slide 36](docs/screenshots/thumb-36.jpg)](docs/screenshots/concept-36.jpg) | [![project deck, slide 1](docs/screenshots/thumb-cw01.jpg)](docs/screenshots/slide01.jpg) | [![project deck, slide 8](docs/screenshots/thumb-cw08.jpg)](docs/screenshots/slide08.jpg) | [![project deck, slide 10](docs/screenshots/thumb-cw10.jpg)](docs/screenshots/slide10.jpg) |
