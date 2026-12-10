@@ -9,4 +9,5 @@ venv/
 renders/
 renders_*/
 *.pptx
+!docs/*.pptx
 *.log
